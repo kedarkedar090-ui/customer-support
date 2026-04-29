@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Customer Support Helpdesk</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:20px;
+}
+
+.container{
+max-width:1150px;
+margin:auto;
+}
+
+header{
+text-align:center;
+padding:25px;
+margin-bottom:20px;
+}
+
+header h1{
+font-size:40px;
+color:#38bdf8;
+}
+
+header p{
+color:#cbd5e1;
+margin-top:10px;
+}
+
+.card{
+background:#111827;
+padding:22px;
+border-radius:18px;
+margin-bottom:20px;
+box-shadow:0 10px 20px rgba(0,0,0,.25);
+}
+
+h2{
+color:#22c55e;
+margin-bottom:15px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+
+.box{
+background:#1e293b;
+padding:18px;
+border-radius:12px;
+text-align:center;
+font-size:18px;
+}
+
+.big{
+font-size:28px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin-top:10px;
+font-size:16px;
+outline:none;
+}
+
+button{
+padding:12px 18px;
+border:none;
+border-radius:10px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+margin-top:12px;
+margin-right:8px;
+}
+
+.blue{background:#38bdf8;color:#000;}
+.green{background:#22c55e;color:#fff;}
+.red{background:#ef4444;color:#fff;}
+
+.chat{
+background:#1e293b;
+padding:15px;
+border-radius:12px;
+height:260px;
+overflow:auto;
+line-height:1.8;
+}
+
+.result{
+line-height:2;
+font-size:17px;
+margin-top:12px;
+}
+
+footer{
+text-align:center;
+padding:15px;
+color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>AI Customer Support Helpdesk</h1>
+<p>Ticketing, Chatbot, Complaint Tracking Project</p>
+</header>
+
+<div class="card">
+<h2>Dashboard</h2>
+
+<div class="grid">
+
+<div class="box">
+<div class="big">124</div>
+Open Tickets
+</div>
+
+<div class="box">
+<div class="big">87</div>
+Resolved
+</div>
+
+<div class="box">
+<div class="big">16</div>
+High Priority
+</div>
+
+<div class="box">
+<div class="big">4.7</div>
+CSAT Rating
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h2>Raise Support Ticket</h2>
+
+<input type="text" id="name" placeholder="Customer Name">
+<input type="text" id="issue" placeholder="Issue Title">
+
+<select id="priority">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Urgent</option>
+</select>
+
+<textarea id="details" rows="4" placeholder="Describe the issue"></textarea>
+
+<button class="blue" onclick="createTicket()">Create Ticket</button>
+
+<div class="result" id="ticketResult">
+Create a new ticket.
+</div>
+
+</div>
+
+<div class="card">
+<h2>AI Chatbot Support</h2>
+
+<div class="chat" id="chatBox">
+Hello. Ask your support question.
+</div>
+
+<input type="text" id="chatInput" placeholder="Type your question">
+
+<button class="green" onclick="sendChat()">Send</button>
+<button class="blue" onclick="startMic()">Mic</button>
+<button class="red" onclick="stopMic()">Stop Mic</button>
+
+</div>
+
+<div class="card">
+<h2>Customer Satisfaction</h2>
+
+<select id="rating">
+<option>5 - Excellent</option>
+<option>4 - Good</option>
+<option>3 - Average</option>
+<option>2 - Poor</option>
+<option>1 - Bad</option>
+</select>
+
+<button class="green" onclick="saveRating()">Submit Rating</button>
+
+<div class="result" id="ratingResult"></div>
+
+</div>
+
+<footer>
+AI Customer Support Helpdesk Demo
+</footer>
+
+</div>
+
+<script>
+
+function createTicket(){
+
+let name = document.getElementById("name").value.trim();
+let issue = document.getElementById("issue").value.trim();
+let priority = document.getElementById("priority").value;
+
+if(name=="" || issue==""){
+document.getElementById("ticketResult").innerHTML =
+"Please enter customer name and issue.";
+return;
+}
+
+let id = "TKT" + Math.floor(Math.random()*9000+1000);
+
+document.getElementById("ticketResult").innerHTML =
+"Ticket Created Successfully<br>" +
+"Ticket ID: " + id + "<br>" +
+"Priority: " + priority + "<br>" +
+"Status: Open";
+
+}
+
+function sendChat(){
+
+let q = document.getElementById("chatInput").value.trim();
+if(q=="") return;
+
+let ans = "Our support team will review and help you soon.";
+
+let lower = q.toLowerCase();
+
+if(lower.includes("refund")){
+ans = "Refund requests are processed in 5 to 7 business days.";
+}
+else if(lower.includes("password")){
+ans = "Use forgot password option to reset credentials.";
+}
+else if(lower.includes("delivery")){
+ans = "Please share order ID to track delivery status.";
+}
+else if(lower.includes("login")){
+ans = "Check username, password, and internet connection.";
+}
+
+document.getElementById("chatBox").innerHTML +=
+"<br><b>You:</b> " + q +
+"<br><b>Bot:</b> " + ans + "<br>";
+
+document.getElementById("chatInput").value="";
+
+}
+
+function saveRating(){
+
+let r = document.getElementById("rating").value;
+
+document.getElementById("ratingResult").innerHTML =
+"Thank you for rating us: " + r;
+
+}
+
+/* MIC */
+
+let recognition;
+
+function startMic(){
+
+window.SpeechRecognition =
+window.SpeechRecognition || window.webkitSpeechRecognition;
+
+recognition = new SpeechRecognition();
+recognition.lang = "en-US";
+
+recognition.onresult = function(e){
+document.getElementById("chatInput").value =
+e.results[0][0].transcript;
+};
+
+recognition.start();
+
+}
+
+function stopMic(){
+if(recognition) recognition.stop();
+}
+
+</script>
+
+</body>
+</html>
